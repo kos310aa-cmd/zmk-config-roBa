@@ -77,6 +77,22 @@
             bindings = <&bt BT_SEL 1 &to 0>;
             label = "WIN_SETUP";
         };
+
+        home_mode: home_mode {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <30>;
+            tap-ms = <30>;
+            bindings = <&out OUT_USB &tog_ls_off>;
+        };
+
+        work_mode: work_mode {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <30>;
+            tap-ms = <30>;
+            bindings = <&bt BT_SEL 1 &out OUT_BLE &tog_ls_on>;
+        };
     };
 
     keymap {
@@ -128,7 +144,7 @@
             bindings = <
 &trans  &trans  &trans  &trans  &trans                                   &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
 &trans  &trans  &trans  &trans  &trans  &trans           &trans          &mac_setup    &win_setup    &out OUT_USB  &out OUT_BLE  &out OUT_TOG
-&trans  &trans  &trans  &trans  &trans  &bootloader      &trans          &tog_ls_off   &tog_ls_on    &bt BT_CLR    &trans        &trans
+&trans  &trans  &trans  &trans  &trans  &bootloader      &trans          &home_mode    &work_mode    &bt BT_CLR    &trans        &trans
 &trans  &trans  &trans  &trans  &trans  &trans           &bt BT_CLR_ALL
             >;
         };
