@@ -15,8 +15,7 @@
 };
 
 &trackball {
-    automouse-layer = <5>;
-    scroll-layers = <2>;
+    scroll-layers = <5 8>;
 
     // arrows {
     // layers = <3>;
@@ -31,7 +30,23 @@
     // };
 };
 
-&mkp_input_listener { input-processors = <&zip_temp_layer 5 250>; };
+// Auto mouse layer: stay on the trackball layer (2) after the ball stops,
+// leave on any non-mouse key press or 250ms after a click.
+&trackball_listener { input-processors = <&zip_temp_layer 2 10000>; };
+&mkp_input_listener { input-processors = <&zip_temp_layer 2 250>; };
+
+&zip_temp_layer {
+    require-prior-idle-ms = <200>;
+    excluded-positions = <
+        7   // I  (hold to scroll)
+        18  // J  (left click)
+        19  // K  (middle click)
+        20  // L  (right click)
+        34  // Left Shift (shift+click)
+        36  // Win: GUI / Mac: Ctrl
+        37  // Win: Ctrl / Mac: Cmd (ctrl/cmd+click)
+    >;
+};
 
 / {
     combos {
@@ -103,7 +118,7 @@
 &kp Q           &kp W         &kp E         &kp R                        &kp T                                      &kp Y        &kp U  &kp I      &kp O    &kp P
 &kp A           &kp S         &kp D         &kp F                        &kp G        &mkp MCLK      &kp SEMICOLON  &kp H        &kp J  &kp K      &kp L    &kp MINUS
 &kp Z           &kp X         &kp C         &kp V                        &lt 4 B      &mo 7          &kp SLASH      &kp N        &kp M  &kp COMMA  &kp DOT  &kp EQUAL
-&kp LEFT_SHIFT  &kp LEFT_ALT  &kp LEFT_GUI  &mt LEFT_CONTROL LC(SPACE)  &lt 2 SPACE  &lt 6 TAB      &kp BACKSPACE  &lt 3 ENTER                             &kp RIGHT_SHIFT
+&kp LEFT_SHIFT  &kp LEFT_ALT  &kp LEFT_GUI  &mt LEFT_CONTROL LC(SPACE)  &lt 5 SPACE  &lt 6 TAB      &kp BACKSPACE  &lt 3 ENTER                             &kp RIGHT_SHIFT
             >;
 
             sensor-bindings = <&encoder_msc_down_up>;
@@ -114,21 +129,19 @@
 &kp Q           &kp W         &kp E             &kp R                    &kp T                                      &kp Y        &kp U  &kp I      &kp O    &kp P
 &mt LCTRL A     &kp S         &kp D             &kp F                    &kp G        &mkp MCLK      &kp SEMICOLON  &kp H        &kp J  &kp K      &kp L    &kp MINUS
 &kp Z           &kp X         &kp C             &kp V                    &lt 4 B      &none          &kp SLASH      &kp N        &kp M  &kp COMMA  &kp DOT  &kp EQUAL
-&kp LEFT_SHIFT  &kp LEFT_ALT  &kp LEFT_CONTROL  &mt LEFT_GUI LANGUAGE_2  &lt 2 SPACE  &lt 6 TAB      &kp BACKSPACE  &lt 3 ENTER                             &kp RIGHT_SHIFT
+&kp LEFT_SHIFT  &kp LEFT_ALT  &kp LEFT_CONTROL  &mt LEFT_GUI LANGUAGE_2  &lt 5 SPACE  &lt 6 TAB      &kp BACKSPACE  &lt 3 ENTER                             &kp RIGHT_SHIFT
             >;
 
             sensor-bindings = <&encoder_msc_down_up>;
         };
 
-        cursor {
+        trackball {
             bindings = <
-&kp ESCAPE  &trans              &trans            &trans         &trans                            &trans         &kp HOME     &kp UP    &kp END        &kp F12
-&trans      &trans              &kp LC(UP_ARROW)  &trans         &trans  &trans            &trans  &kp BACKSPACE  &kp LEFT     &kp DOWN  &kp RIGHT      &kp DELETE
-&trans      &kp LC(LEFT_ARROW)  &kp LC(DOWN)      &kp LC(RIGHT)  &trans  &kp CAPSLOCK      &trans  &trans         &kp PAGE_UP  &trans    &kp PAGE_DOWN  &trans
-&trans      &trans              &trans            &trans         &trans  &trans            &trans  &trans                                               &trans
+&trans  &trans  &trans  &trans  &trans                      &trans  &trans     &mo 8      &trans     &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &mkp LCLK  &mkp MCLK  &mkp RCLK  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans     &trans     &trans     &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                   &trans
             >;
-
-            sensor-bindings = <&encoder_msc_up_down>;
         };
 
         number {
@@ -149,13 +162,15 @@
             >;
         };
 
-        trackball {
+        cursor {
             bindings = <
-&trans  &trans  &trans  &trans  &trans                      &trans  &trans     &trans     &trans     &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &mkp LCLK  &mkp MCLK  &mkp RCLK  &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans     &trans     &trans     &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                   &trans
+&kp ESCAPE  &trans              &trans            &trans         &trans                            &trans         &kp HOME     &kp UP    &kp END        &kp F12
+&trans      &trans              &kp LC(UP_ARROW)  &trans         &trans  &trans            &trans  &kp BACKSPACE  &kp LEFT     &kp DOWN  &kp RIGHT      &kp DELETE
+&trans      &kp LC(LEFT_ARROW)  &kp LC(DOWN)      &kp LC(RIGHT)  &trans  &kp CAPSLOCK      &trans  &trans         &kp PAGE_UP  &trans    &kp PAGE_DOWN  &trans
+&trans      &trans              &trans            &trans         &trans  &trans            &trans  &trans                                               &trans
             >;
+
+            sensor-bindings = <&encoder_msc_up_down>;
         };
 
         symbols {
@@ -173,6 +188,15 @@
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &kp LG(LC(LEFT))   &trans  &kp LG(LC(RIGHT))   &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans             &trans  &trans              &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                                 &trans
+            >;
+        };
+
+        scroll {
+            bindings = <
+&trans  &trans  &trans  &trans  &trans                      &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                          &trans
             >;
         };
     };
