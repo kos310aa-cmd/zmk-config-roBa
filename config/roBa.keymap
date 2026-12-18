@@ -15,7 +15,7 @@
 };
 
 &trackball {
-    scroll-layers = <5 8>;
+    scroll-layers = <5 8 10>;
 
     // arrows {
     // layers = <3>;
@@ -94,7 +94,7 @@
         mac_setup: osx_setup {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&bt BT_SEL 0 &to 1>;
+            bindings = <&to 1>;
             label = "OSX_SETUP";
         };
 
@@ -118,7 +118,23 @@
             #binding-cells = <0>;
             wait-ms = <30>;
             tap-ms = <30>;
-            bindings = <&bt BT_SEL 1 &out OUT_BLE &tog_ls_on>;
+            bindings = <&bt BT_SEL 1 &out OUT_BLE &tog_ls_on &to 0>;
+        };
+    };
+
+    conditional_layers {
+        compatible = "zmk,conditional-layers";
+
+        // Mac layer + desktop layer -> Mac Spaces (Ctrl+Left/Right)
+        cond_mac_desktop {
+            if-layers = <1 7>;
+            then-layer = <9>;
+        };
+
+        // Mac layer + cursor layer -> Windows-like line/word movement
+        cond_mac_cursor {
+            if-layers = <1 5>;
+            then-layer = <10>;
         };
     };
 
@@ -140,8 +156,8 @@
             bindings = <
 &kp Q           &kp W         &kp E             &kp R                    &kp T                                      &kp Y        &kp U  &kp I      &kp O    &kp P
 &mt LCTRL A     &kp S         &kp D             &kp F                    &kp G        &mkp MCLK      &kp SEMICOLON  &kp H        &kp J  &kp K      &kp L    &kp MINUS
-&kp Z           &kp X         &kp C             &kp V                    &lt 4 B      &none          &kp SLASH      &kp N        &kp M  &kp COMMA  &kp DOT  &kp EQUAL
-&kp LEFT_SHIFT  &kp LEFT_ALT  &kp LEFT_CONTROL  &mt LEFT_GUI LANGUAGE_2  &lt 5 SPACE  &lt 6 TAB      &kp BACKSPACE  &lt 3 ENTER                             &kp RIGHT_SHIFT
+&kp Z           &kp X         &kp C             &kp V                    &lt 4 B      &mo 7           &kp SLASH      &kp N        &kp M  &kp COMMA  &kp DOT  &kp EQUAL
+&kp LEFT_SHIFT  &kp LEFT_GUI  &kp LEFT_ALT      &mt LEFT_GUI LC(SPACE)  &lt 5 SPACE  &lt 6 TAB      &kp BACKSPACE  &lt 3 ENTER                             &kp RIGHT_SHIFT
             >;
 
             sensor-bindings = <&encoder_msc_down_up>;
@@ -209,6 +225,24 @@
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                          &trans
+            >;
+        };
+
+        mac_desktop {
+            bindings = <
+&trans  &trans  &trans  &trans  &trans                      &trans  &trans             &trans  &trans              &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &kp LC(LEFT)       &trans  &kp LC(RIGHT)       &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans             &trans  &trans              &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                                 &trans
+            >;
+        };
+
+        mac_cursor {
+            bindings = <
+&trans  &trans        &trans  &trans        &trans                      &trans  &kp LG(LEFT)  &trans  &kp LG(RIGHT)  &trans
+&trans  &trans        &trans  &trans        &trans  &trans      &trans  &trans  &trans        &trans  &trans         &trans
+&trans  &kp LA(LEFT)  &trans  &kp LA(RIGHT) &trans  &trans      &trans  &trans  &trans        &trans  &trans         &trans
+&trans  &trans        &trans  &trans        &trans  &trans      &trans  &trans                                       &trans
             >;
         };
     };
