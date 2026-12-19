@@ -91,6 +91,14 @@
     };
 
     macros {
+        mac_win_shot: mac_win_shot {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <300>;
+            tap-ms = <30>;
+            bindings = <&kp LG(LC(LS(N4)))>, <&kp SPACE>;
+        };
+
         mac_setup: osx_setup {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -135,6 +143,12 @@
         cond_mac_cursor {
             if-layers = <1 5>;
             then-layer = <10>;
+        };
+
+        // Mac layer + symbols layer -> Mac screenshots (clipboard only)
+        cond_mac_symbols {
+            if-layers = <1 6>;
+            then-layer = <11>;
         };
     };
 
@@ -205,7 +219,7 @@
             bindings = <
 &kp EXCL   &kp AT   &kp HASH  &kp DOLLAR  &kp PERCENT                               &kp CARET              &kp AMPERSAND     &kp ASTERISK       &kp TILDE      &kp PIPE
 &kp GRAVE  &kp SQT  &kp DQT   &kp UNDER   &kp LEFT_PARENTHESIS  &none       &kp SEMICOLON  &kp RIGHT_PARENTHESIS  &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp BACKSLASH  &kp PLUS
-&trans     &trans   &trans    &trans      &kp LEFT_BRACE        &none       &kp LA(PSCRN)  &kp RIGHT_BRACE        &trans            &trans             &trans         &trans
+&trans     &trans   &trans    &trans      &kp LEFT_BRACE        &kp LG(LS(S))  &kp LA(PSCRN)  &kp RIGHT_BRACE        &trans            &trans             &trans         &trans
 &trans     &trans   &trans    &trans      &trans                &trans      &trans  &trans                                                                     &trans
             >;
         };
@@ -243,6 +257,14 @@
 &trans  &trans        &trans  &trans        &trans  &trans      &trans  &trans  &trans        &trans  &trans         &trans
 &trans  &kp LA(LEFT)  &trans  &kp LA(RIGHT) &trans  &trans      &trans  &trans  &trans        &trans  &trans         &trans
 &trans  &trans        &trans  &trans        &trans  &trans      &trans  &trans                                       &trans
+            >;
+        };
+        mac_symbols {
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &kp LG(LC(LS(N4)))  &mac_win_shot  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
     };
