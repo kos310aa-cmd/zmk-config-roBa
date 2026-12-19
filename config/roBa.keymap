@@ -212,7 +212,7 @@
 
         desktop {
             bindings = <
-&trans  &trans  &trans  &trans  &trans                      &trans  &trans             &trans  &trans              &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &kp LG(LEFT)  &kp LG(UP)  &kp LG(RIGHT)  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &kp LG(LC(LEFT))   &trans  &kp LG(LC(RIGHT))   &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans             &trans  &trans              &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                                 &trans
@@ -230,9 +230,9 @@
 
         mac_desktop {
             bindings = <
-&trans  &trans  &trans  &trans  &trans                      &trans  &trans             &trans  &trans              &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &kp LC(LEFT)       &trans  &kp LC(RIGHT)       &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans             &trans  &trans              &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &kp LC(LA(LEFT))  &kp LC(LA(RET))  &kp LC(LA(RIGHT))  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp LC(LEFT)  &kp LC(LA(C))  &kp LC(RIGHT)  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp LC(LA(J))  &kp LC(LA(BSPC))  &kp LC(LA(K))  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                                 &trans
             >;
         };
