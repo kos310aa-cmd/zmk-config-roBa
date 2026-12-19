@@ -144,7 +144,7 @@
         default_layer_win {
             bindings = <
 &kp Q           &kp W         &kp E         &kp R                        &kp T                                      &kp Y        &kp U  &kp I      &kp O    &kp P
-&kp A           &kp S         &kp D         &kp F                        &kp G        &mkp MCLK      &kp SEMICOLON  &kp H        &kp J  &kp K      &kp L    &kp MINUS
+&kp A           &kp S         &kp D         &kp F                        &kp G        &mkp MCLK      &kp RIGHT_CONTROL  &kp H        &kp J  &kp K      &kp L    &kp MINUS
 &kp Z           &kp X         &kp C         &kp V                        &lt 4 B      &mo 7          &kp SLASH      &kp N        &kp M  &kp COMMA  &kp DOT  &kp EQUAL
 &kp LEFT_SHIFT  &kp LEFT_ALT  &kp LEFT_GUI  &mt LEFT_CONTROL LC(SPACE)  &lt 5 SPACE  &lt 6 TAB      &kp BACKSPACE  &lt 3 ENTER                             &kp RIGHT_SHIFT
             >;
@@ -155,7 +155,7 @@
         default_layer_mac {
             bindings = <
 &kp Q           &kp W         &kp E             &kp R                    &kp T                                      &kp Y        &kp U  &kp I      &kp O    &kp P
-&mt LCTRL A     &kp S         &kp D             &kp F                    &kp G        &mkp MCLK      &kp SEMICOLON  &kp H        &kp J  &kp K      &kp L    &kp MINUS
+&mt LCTRL A     &kp S         &kp D             &kp F                    &kp G        &mkp MCLK      &kp RIGHT_CONTROL  &kp H        &kp J  &kp K      &kp L    &kp MINUS
 &kp Z           &kp X         &kp C             &kp V                    &lt 4 B      &mo 7           &kp SLASH      &kp N        &kp M  &kp COMMA  &kp DOT  &kp EQUAL
 &kp LEFT_SHIFT  &kp LEFT_ALT  &kp LEFT_CONTROL  &mt LEFT_GUI LC(SPACE)  &lt 5 SPACE  &lt 6 TAB      &kp BACKSPACE  &lt 3 ENTER                             &kp RIGHT_SHIFT
             >;
@@ -204,7 +204,7 @@
         symbols {
             bindings = <
 &kp EXCL   &kp AT   &kp HASH  &kp DOLLAR  &kp PERCENT                               &kp CARET              &kp AMPERSAND     &kp ASTERISK       &kp TILDE      &kp PIPE
-&kp GRAVE  &kp SQT  &kp DQT   &kp UNDER   &kp LEFT_PARENTHESIS  &none       &trans  &kp RIGHT_PARENTHESIS  &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp BACKSLASH  &kp PLUS
+&kp GRAVE  &kp SQT  &kp DQT   &kp UNDER   &kp LEFT_PARENTHESIS  &none       &kp SEMICOLON  &kp RIGHT_PARENTHESIS  &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp BACKSLASH  &kp PLUS
 &trans     &trans   &trans    &trans      &kp LEFT_BRACE        &none       &kp LA(PSCRN)  &kp RIGHT_BRACE        &trans            &trans             &trans         &trans
 &trans     &trans   &trans    &trans      &trans                &trans      &trans  &trans                                                                     &trans
             >;
